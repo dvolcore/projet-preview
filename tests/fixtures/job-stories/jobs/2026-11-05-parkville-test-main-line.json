@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-05",
+  "town": "Parkville",
+  "state": "MO",
+  "zip": "64152",
+  "service": "camera-inspection",
+  "found": "Test fixture: roots at a joint in the main line.",
+  "done": "Test fixture: cleared the roots and recorded the line on camera.",
+  "tech": "Testtech",
+  "photos": []
+}

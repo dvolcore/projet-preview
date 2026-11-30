@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-02",
+  "town": "Parkville",
+  "state": "MO",
+  "zip": "64152",
+  "service": "hydro-jetting",
+  "property": "house",
+  "found": "Test fixture: the kitchen line was packed with grease and slow to drain. This is not a real job.",
+  "done": "Test fixture: jetted the line and ran the camera afterward.",
+  "result": "Test fixture: the line drained freely afterward.",
+  "tech": "Testtech",
+  "photos": [
+    {"file": "test-before.jpg", "alt": "Test photo of a grease-packed pipe before cleaning", "stage": "before"},
+    {"file": "test-after.webp", "alt": "Test photo of the same pipe after cleaning", "stage": "after"},
+    {"file": "test-other.png", "alt": "Test photo of the jetting hose at the cleanout", "stage": "other"}
+  ],
+  "review": {"text": "Test fixture review text from a fake customer.", "name": "Test C."}
+}

@@ -4,9 +4,16 @@
   "state": "KS",
   "zip": "66061",
   "service": "drain-cleaning",
+  "headline": "Floor drain cleared of grease",
   "property": "restaurant",
   "found": "Test fixture: a floor drain backed up with grease.",
   "done": "Test fixture: cleared the drain and flushed the line.",
   "tech": "Testtech",
-  "photos": [{"file": "test-after.webp", "alt": "Test photo of a clean floor drain", "stage": "after"}]
+  "photos": [
+    {
+      "file": "test-after.webp",
+      "alt": "Test photo of a clean floor drain",
+      "stage": "after"
+    }
+  ]
 }

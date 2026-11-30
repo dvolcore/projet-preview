@@ -539,7 +539,7 @@ def hero(crumb_items, h1, lede):
     return f'''  <section class="page-hero" style="min-height:0">
     <div class="container">
       {crumbs(crumb_items)}
-      <h1>{esc(h1)}</h1>
+      <h1 style="max-width:24ch">{esc(h1)}</h1>
       <p class="lede">{lede}</p>
       <div class="hero__cta">
         {cta}

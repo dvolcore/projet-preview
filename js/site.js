@@ -116,8 +116,8 @@
         qs.forEach((q) => { q.x(nx * -26 * q.depth); q.y(ny * -14 * q.depth); });
       });
     }
-    // Entrance
-    window.gsap.from(hero.querySelectorAll(".hero__content > *"), { y: 26, opacity: 0, duration: 1.1, ease: "power3.out", stagger: 0.08, delay: 0.15 });
+    // Entrance lives in CSS (site.css, "Refinement layer", block 6) so the hero
+    // copy never waits on this script and never flashes visible-then-hidden.
   }
 
   /* ---------- Signature act: THE LINE ---------- */

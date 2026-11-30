@@ -112,7 +112,7 @@ class ValidJob(Base):
         self.assertIn('href="/drain-cleaning-parkville/"', html)
         self.assertIn('href="/hydro-jetting/"', html)
         self.assertIn('<section class="page-hero" style="min-height:0">', html)
-        h1 = re.search(r'<h1>(.*?)</h1>', html).group(1)
+        h1 = re.search(r'<h1[^>]*>(.*?)</h1>', html).group(1)
         self.assertEqual(h1, 'Hydro Jetting in Parkville, MO: Grease-packed kitchen line jetted')
         title = re.search(r'<title>(.*?)</title>', html).group(1)
         self.assertEqual(title, h1)                     # 75 chars with the suffix, so the suffix is dropped

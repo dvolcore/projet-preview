@@ -86,7 +86,11 @@
     let requestId = null;
     let busy = false;
 
+    /* An edited request is a new request: never let a retry reuse the old ID,
+       or the stored copy would keep the uncorrected details. */
+    form.addEventListener("change", () => { requestId = null; });
     form.addEventListener("input", (event) => {
+      requestId = null;
       const field = event.target.closest && event.target.closest("[data-field]");
       if (field) { field.classList.remove("is-invalid"); event.target.setAttribute("aria-invalid", "false"); }
     });

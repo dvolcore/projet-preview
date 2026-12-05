@@ -43,15 +43,22 @@ def tests():
 
 def links(base):
     cmd = ["npx", "--yes", "linkinator@6", base + "/", "--recurse", "--concurrency", "8",
-           "--timeout", "30000", "--retry-errors", "--format", "json"]
+           "--timeout", "30000", "--format", "json"]
     for pattern in SKIP:
         cmd += ["--skip", pattern]
-    out = run(cmd, capture_output=True, text=True).stdout
+    out = run(cmd, capture_output=True, text=True, timeout=600).stdout
     data = json.loads(out[out.index("{"):])
-    broken = [l for l in data["links"] if l["state"] == "BROKEN"]
-    print(f"links checked: {len(data['links'])}, broken: {len(broken)}")
-    for link in broken:
-        print(" ", link.get("status"), link["url"], "<-", link.get("parent"))
+    broken, unsure = [], []
+    for link in data["links"]:
+        if link["state"] != "BROKEN":
+            continue
+        ours = link["url"].startswith((base, "https://projetkc.com"))
+        # Another site timing out or refusing a crawler is not a broken page here.
+        (broken if ours or link.get("status") in (404, 410) else unsure).append(link)
+    print(f"links checked: {len(data['links'])}, broken: {len(broken)}, could not verify: {len(unsure)}")
+    for label, group in (("BROKEN", broken), ("check by hand", unsure)):
+        for link in group:
+            print(" ", label, link.get("status"), link["url"], "<-", link.get("parent"))
     return not broken
 
 
@@ -76,6 +83,7 @@ def main():
     ap.add_argument("--base", help="check a deployed origin instead of a local copy")
     ap.add_argument("--lighthouse", action="store_true")
     ap.add_argument("--skip-tests", action="store_true")
+    ap.add_argument("--skip-links", action="store_true")
     args = ap.parse_args()
     results = {}
     if not args.skip_tests:
@@ -86,7 +94,8 @@ def main():
         server = Server(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT)))
         threading.Thread(target=server.serve_forever, daemon=True).start()
         base = f"http://127.0.0.1:{server.server_address[1]}"
-    results["links"] = links(base)
+    if not args.skip_links:
+        results["links"] = links(base)
     if args.lighthouse:
         results["lighthouse"] = lighthouse(base)
     if server:

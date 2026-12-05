@@ -2,7 +2,7 @@
 
 Current reviewed website: https://dvolcore.github.io/projet-preview/.
 
-**Website-to-business automation remains unverified; this project has not activated provider integrations.** The website currently prepares email drafts on static preview hosting. CRM delivery, phone routing, dispatch, payment, analytics accounts and the final customer-facing domain require the owner's configuration and controlled evidence.
+**Live domain: https://projetkc.com/.** Quote and contact requests are stored by a small lead service on the same domain (`/api/lead`, source in the private project folder `operations/lead-worker/`), alerted to a phone, and emailed to the business inbox through FormSubmit. Phone, text, email and review taps are counted without cookies. CRM delivery, phone routing, dispatch and payment still require the owner's configuration and controlled evidence.
 
 Start with the single [current operational checklist](docs/operations/checklist.md), [owner decisions](docs/operations/owner-decisions.md), and [CRM-agent handoff](docs/operations/crm-handoff.md). They distinguish software implemented locally from connections that have not been verified.
 
@@ -44,9 +44,17 @@ The example intentionally returns blocked. Real config and evidence files belong
 
 ## Analytics
 
-Local [intent instrumentation](docs/operations/analytics.md) is installed but disabled until explicit origin, measurement ID and consent configuration. It loads no provider or tracking storage. Clicks and email drafts are not CRM leads, confirmed bookings or paid jobs.
+Cloudflare Web Analytics plus a first-party cookieless action count. See [how to read them](docs/operations/analytics.md). Google Analytics 4 instrumentation stays disabled. Taps and stored requests are not confirmed bookings or paid jobs.
 
 ## Verification
+
+Run before every push (tests, broken-link crawl; add `--lighthouse` for score floors):
+
+```sh
+python3 scripts/quality_gate.py
+```
+
+Individual suites:
 
 ```sh
 node --test tests/*.test.cjs

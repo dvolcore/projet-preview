@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-05
+
+- Store every quote and contact request on the domain's lead service with a phone alert, alongside the existing FormSubmit email; remove the duplicate inline senders.
+- Count phone, text, email and review taps and form actions without cookies.
+- Add Write a Google review buttons to the homepage and reviews page; rewrite the privacy page to match what runs.
+- Correct city-page comparisons, a broken FAQ question and image descriptions after a doorway-policy audit.
+- Add `scripts/quality_gate.py` for tests, broken links and Lighthouse floors.
+
 ## 0.0.0.16 — 2026-09-05
 
 - Add an accessible split/side-by-side comparison viewer with presets and a camera-inspection link.

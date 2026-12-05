@@ -54,6 +54,7 @@
     "js/clog-battle.js",
     "js/customer-stories.js",
     "js/inspection-compare.js",
+    "js/lead-delivery.js",
     "js/luxe-pricing.js",
     "js/quote-preview.js",
     "js/service-wizard.js",

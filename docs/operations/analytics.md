@@ -1,6 +1,15 @@
-# Analytics: installed instrumentation, activation pending
+# Analytics
 
-`js/analytics-events.js` is a local, provider-neutral intent collector. It loads no external provider, uses no storage and sends nothing by default. It is not CRM attribution or revenue tracking.
+## What runs on projetkc.com (2026-12-05)
+
+1. Cloudflare Web Analytics (cookieless): switched on in the Cloudflare dashboard, snippet injected automatically, EU visitors excluded. Read it at Cloudflare > Web analytics > projetkc.com.
+2. First-party action counter: `js/analytics-events.js` sends event name, page and page area to `/api/event` on the live hosts only. Events: `call_click`, `text_click`, `email_click`, `review_click`, `quote_start`, `quote_fallback`; `quote_submit` is counted by the server from stored requests. No cookies, identifiers or form contents. Do Not Track and Global Privacy Control suppress browser-sent counts. The lead service and its read-out script live in the private project folder, `operations/lead-worker/`.
+
+A tap is not a completed call, and a stored request is not a booked job.
+
+## Google Analytics 4: installed instrumentation, activation pending
+
+The GA4 path in `js/analytics-events.js` is a provider-neutral intent collector. It loads no external provider, uses no storage and sends nothing to a third party by default. It is not CRM attribution or revenue tracking.
 
 Allowed events: `call_click`, `text_click`, `quote_start`, `quote_email_draft_prepared`, `service_click`, `service_page_view`, `service_area_click`. Only allowlisted service IDs and location categories (header, hero, footer, sticky contact, form, content) are accepted. Names, phone numbers, email, addresses, free text, unrestricted referrers and query/hash values are not transmitted. Unknown page paths reduce to the approved site root.
 
